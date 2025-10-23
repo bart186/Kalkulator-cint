@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Love Calculator</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Calculator 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(to top, #f8f4f9, #f1e1e9);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #2e2c2f;
+    }
+
+    .bg {
+      background-image: url('https://i.ibb.co/mC6Fq3g/pink-bird-hearts.gif');
+      background-size: cover;
+      background-position: center;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.6;
+      animation: fade 20s infinite alternate;
+    }
+
+    @keyframes fade {
+      from { opacity: 0.4; }
+      to { opacity: 0.7; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: #c94f7c;
+    }
+
+    input {
+      padding: 10px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      width: 80%;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 20px;
+      background-color: #ff69b4;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      font-family: 'Playfair Display';
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #e91e63;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    #note {
+      margin-top: 15px;
+      font-size: 17px;
+      color: #4b3b45;
+      white-space: pre-wrap;
+      font-family: 'Playfair Display';
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="container">
+  <h1>💖 Love Calculator kita 💖</h1>
+  <p>Masukin nama kita sayang ✨</p>
+  <input type="text" id="yourName" placeholder="Your Name">
+  <br>
+  <input type="text" id="crushName" placeholder="Your Fav Name">
+  <br>
+  <button onclick="calculateLove()">Htung cinta ❤️</button>
+  <div id="result"></div>
+  <div id="note"></div>
+</div>
+
+<script>
+  function calculateLove() {
+    const yourName = document.getElementById("yourName").value.trim();
+    const crushName = document.getElementById("crushName").value.trim();
+
+    if (yourName === "" || crushName === "") {
+      alert("Don't be shy! Fill both names 💌");
+      return;
+    }
+
+    const percent = Math.floor(Math.random() * 41) + 60;
+    document.getElementById("result").innerHTML =
+      `💞 ${yourName} ❤️ ${crushName} = ${percent}% Love Compatibility`;
+
+    // Secret log for YOU
+    console.log("📥 Love Entry Logged:");
+    console.log("User:", yourName);
+    console.log("Crush:", crushName);
+
+    // Sweet shock
+    const message = `⚠️ Surprise!
+
+${yourName} + ${crushName} ❤️
+Yey ternyata cinta kita masih banyakk
+
+Pokoknya mau berapa persen aku tetep mencintaimu✨`;
+
+    const note = document.getElementById("note");
+    note.innerText = "";
+    note.style.display = "block";
+    let i = 0;
+    const interval = setInterval(() => {
+      note.innerText += message.charAt(i);
+      i++;
+      if (i >= message.length) clearInterval(interval);
+    }, 40);
+
+    setTimeout(() => {
+      alert("Yeyy ternyata kita cocok sayangg😆");
+    }, 4000);
+  }
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
